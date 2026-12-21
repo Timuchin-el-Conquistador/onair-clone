@@ -88,7 +88,7 @@ export async function createBillingPortalSession(planId:string) {
 
 
 export async function removeSubscriptionAction() {
-    'user server'
+    'use server'
   try {
     const session = await verifySession();
 

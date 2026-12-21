@@ -84,7 +84,7 @@ export async function updateUrlAction(
 }
 
 export async function removeLinkAction(slug: string) {
-  "user server";
+  "use server";
   try {
     const session = await verifySession();
 
