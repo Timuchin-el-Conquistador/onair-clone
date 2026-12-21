@@ -49,7 +49,7 @@ export async function retrieveSubscription() {
 
 
 export async function createSubscriptionSessionAction(planId:string) {
-  'user server'
+  'use server'
   try {
     const session = await verifySession();
 
@@ -68,7 +68,7 @@ export async function createSubscriptionSessionAction(planId:string) {
 }
 
 export async function createBillingPortalSession(planId:string) {
-  'user server'
+  'use server'
   try {
     const session = await verifySession();
 

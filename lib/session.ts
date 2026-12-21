@@ -39,7 +39,7 @@ export async function createSession(
   //const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   const session = await encrypt(user);
 
-  await cookies().set("session", session, {
+  (await cookies()).set("session", session, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     path: "/",
@@ -52,7 +52,7 @@ export async function updateSession(
 ) {
   "use server";
 
-  const cookie = await cookies().get("session")?.value;
+  const cookie = (await cookies()).get("session")?.value;
   const payload = (await decrypt(cookie)) as Session
 
 
@@ -60,7 +60,7 @@ export async function updateSession(
 
   const session = await encrypt(payload);
 
-  await cookies().set("session", session, {
+  (await cookies()).set("session", session, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     path: "/",
@@ -75,7 +75,7 @@ export async function updateSubscription(
 ) {
   "use server";
 
-  const cookie = await cookies().get("session")?.value;
+  const cookie = (await cookies()).get("session")?.value;
 
   let payload = (await decrypt(cookie)) as Session
 
@@ -91,7 +91,7 @@ export async function updateSubscription(
 
   const session = await encrypt(payload);
 
-  await cookies().set("session", session, {
+  (await cookies()).set("session", session, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     path: "/",

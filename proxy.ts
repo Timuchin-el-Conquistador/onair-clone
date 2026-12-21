@@ -90,7 +90,7 @@ const requireActiveSubscriptionRoutes = [
   /^\/pages\/edit\/([a-zA-Z0-9\-]+)$/,
 ];
 
-export default async function middleware(req: NextRequest) {
+export default async function proxy(req: NextRequest) {
   // 2. Check if the current route is protected or public
   const path = req.nextUrl.pathname;
  // const token = req.nextUrl.searchParams.get("token");

@@ -18,7 +18,7 @@ export interface SessionStoreProviderProps {
 export const SessionStoreProvider = ({
   children,
 }: SessionStoreProviderProps) => {
-  const storeRef = useRef<SessionStoreApi>()
+  const storeRef = useRef<SessionStoreApi>(null)
   if (!storeRef.current) {
     storeRef.current = createSessionStore()
   }

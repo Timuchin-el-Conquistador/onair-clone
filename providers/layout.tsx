@@ -18,7 +18,7 @@ export interface LayoutStoreProviderProps {
 export const LayoutStoreProvider = ({
   children,
 }: LayoutStoreProviderProps) => {
-  const storeRef = useRef<LayoutStoreApi>()
+  const storeRef = useRef<LayoutStoreApi>(null)
   if (!storeRef.current) {
     storeRef.current = createLayoutStore()
   }

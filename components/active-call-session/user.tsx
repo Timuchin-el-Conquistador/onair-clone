@@ -68,13 +68,9 @@ function Session(props: ComponentProps) {
   //const audioInputRef = useRef<MediaStreamAudioSourceNode>();
   //const audioWorkletNodeRef = useRef<AudioWorkletNode>();
 
-  const micStreamRef = useRef<any>();
-  const sampleRate = useRef<any>();
-  const inputSampleRate = useRef<any>();
-
   useEffect(() => {
     const interval = setInterval(() => {
-      setTime((prevTime) => prevTime + 1);
+      setTime((prevTime: number) => prevTime + 1);
       timeRefinMs.current += 1;
     }, 1000);
 
